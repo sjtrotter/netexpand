@@ -1,6 +1,6 @@
 import pytest
 
-from netexpand.core import expand_network, get_components
+from netexpand.core import RandomizeLimitError, expand_network, get_components
 
 
 def hosts(*network_strs, randomize=False):
@@ -41,7 +41,7 @@ def test_randomized_range_has_every_address():
 
 def test_randomize_limit_counts_range_addresses():
     assert len(hosts('10.0.*.*', randomize=True)) == 65536
-    with pytest.raises(MemoryError):
+    with pytest.raises(RandomizeLimitError):
         hosts('10.0.0.0-10.1.0.0', randomize=True)
 
 

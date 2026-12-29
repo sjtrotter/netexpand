@@ -1,6 +1,11 @@
 import ipaddress
 import random
 
+
+class RandomizeLimitError(ValueError):
+    """The requested shuffle exceeds the in-memory item limit."""
+
+
 def expand_network(network_str):
     """
     Takes a network string (CIDR, dashed, or splat) and yields (IPv4Network, is_range) pairs.
@@ -74,7 +79,10 @@ def get_components(networks, component_type, randomize=False):
 
         # Hard limit: 65,536 (a /16 network) to prevent OOM
         if total_items > 65536:
-            raise MemoryError(f"Cannot randomize {total_items} items in memory. Maximum allowed for -r is 65536 (a /16 network). Remove -r to stream output.")
+            raise RandomizeLimitError(
+                f"Cannot randomize {total_items} items in memory. "
+                "Maximum allowed for -r is 65536 (a /16 network). Remove -r to stream output."
+            )
 
         # If safe, load into memory, shuffle, and yield
         results = []

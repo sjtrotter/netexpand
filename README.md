@@ -3,7 +3,7 @@
 
 [![PyPI Version](https://img.shields.io/pypi/v/netexpand.svg)](https://pypi.org/project/netexpand/)
 [![Python Versions](https://img.shields.io/pypi/pyversions/netexpand.svg)](https://pypi.org/project/netexpand/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/sjtrotter/netexpand/blob/main/LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/sjtrotter/netexpand/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/sjtrotter/netexpand.svg)](https://github.com/sjtrotter/netexpand/issues)
 [![Code Size](https://img.shields.io/github/languages/code-size/sjtrotter/netexpand.svg)](https://github.com/sjtrotter/netexpand)
 
@@ -36,7 +36,7 @@ pip install .
 
 ## Usage Example
 
-Once installed, you can call `netexpand` natively from anywhere in your terminal.
+Once installed, run `netexpand` or `python -m netexpand` with the same arguments.
 
 **Standard Host Expansion (Default):**
 ```bash
@@ -55,6 +55,10 @@ $ netexpand 192.168.1.10-15 -r
 192.168.1.12
 192.168.1.13
 ```
+
+`-r` shuffles up to 65,536 output items in memory. For larger inputs, omit
+`-r` and pipe the output to `shuf` if available (e.g., `netexpand 10.0.0.0/15 | shuf`).
+`shuf` may still need enough memory to hold the full output.
 
 **Output Specific Network Components:**
 You can specify whether you want to output `hosts`, `networks`, or `broadcast` addresses using the `-t` or `--type` flag.
